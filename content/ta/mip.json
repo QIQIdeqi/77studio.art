@@ -1,0 +1,39 @@
+{
+  "id": "mip",
+  "kind": "文章",
+  "title": "纹理缩小采样与远景细节",
+  "summary": "Mipmaps 是同一张纹理逐级缩小的版本。物体在屏幕上变小时，采样较低分辨率的层能减少细线闪烁和锯齿，代价是远处细节可能变软，还要存储额外层级。",
+  "platform": "Unity",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-shader",
+    "alpha",
+    "unity-normal"
+  ],
+  "topic": "贴图与遮罩",
+  "question": "贴图到远处变糊或闪烁，应该查什么？",
+  "body": [
+    [
+      "准备",
+      "用带细线的纹理做两份副本，放在相同平面上。固定过滤、压缩、分辨率和光照。"
+    ],
+    [
+      "操作",
+      "在纹理导入设置里只切换 Generate Mip Maps，应用后沿同一路线从近到远移动相机，再缓慢横移，录下两次画面。"
+    ],
+    [
+      "怎样算成功",
+      "两次录屏按相同距离对齐，逐帧对照。看细线是否更稳定，同时比较清晰度。近处变化小、远处闪烁减少支持缩小采样的解释。"
+    ],
+    [
+      "没成功先查什么",
+      "看不出差别时先确认改的是实际引用的纹理，再检查是否离得够远。不要同时改过滤与压缩。"
+    ]
+  ],
+  "term": "mipmap",
+  "url": "https://docs.unity3d.com/cn/2022.3/Manual/texture-mipmaps-introduction.html",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

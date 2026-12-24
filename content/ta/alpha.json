@@ -1,0 +1,40 @@
+{
+  "id": "alpha",
+  "kind": "文章",
+  "title": "透明边缘与底色污染",
+  "summary": "先在黑、白两种背景上检查透明图。黑边或白边可能来自边缘混入原底色，也可能是颜色的混合约定不一致。直通保留原颜色，预乘则已把颜色乘过透明度。",
+  "platform": "通用",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-shader"
+  ],
+  "topic": "贴图与遮罩",
+  "question": "透明贴图边上有一圈白线怎么办？",
+  "body": [
+    [
+      "准备",
+      "把同一个文件按原尺寸分别放到纯黑、纯白和高饱和底色上。对比源文件、重新打开的导出图和目标软件。"
+    ],
+    [
+      "操作",
+      "在图像编辑器里查看透明像素周围的颜色。只在副本把图案边缘的前景颜色向透明区扩几像素，保持透明度、混合方式和导入设置不变。重新导出，在两种底色上复查。若软件能选直通或预乘，再用原图单独对比这两种解释。"
+    ],
+    [
+      "怎样算成功",
+      "源图已有固定色边且去边有效，支持底色污染。源图干净、只在目标端切换解释后消失，优先查混合约定。"
+    ],
+    [
+      "没成功先查什么",
+      "只有缩小时出现就查过滤与透明像素周围的颜色。每次还原上一项再测。"
+    ]
+  ],
+  "term": "alphaIsTransparency",
+  "url": "https://docs.unity3d.com/cn/6000.0/ScriptReference/TextureImporterSettings-alphaIsTransparency.html",
+  "reference": [
+    "直通与预乘 Alpha 的区别",
+    "https://docs.blender.org/manual/en/latest/editors/image/image_settings.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

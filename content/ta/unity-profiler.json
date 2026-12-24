@@ -1,0 +1,42 @@
+{
+  "id": "unity-profiler",
+  "kind": "文章",
+  "title": "性能测量与变量控制",
+  "summary": "Unity Profiler 里先分清偶发尖峰和持续变慢。比较两个特效或两组设置时，对照多次运行的 CPU 与 GPU 耗时。找一次卡顿的原因时，先对照相邻帧。",
+  "platform": "Unity",
+  "related": [
+    "lab-budget",
+    "code-budget",
+    "skill-measure",
+    "texture-memory",
+    "overdraw"
+  ],
+  "topic": "性能与显存",
+  "question": "在 Unity 怎么比较两个特效的耗时？",
+  "body": [
+    [
+      "准备",
+      "要比较真机开销，先在目标设备运行可连接性能分析器的开发构建。固定目标设备、分辨率、镜头路线和预热时长。连接运行中的应用，需要看显卡时先启用 GPU Usage 模块。保留原始录制。 例如在同一门口轮流播放烟花 A 和 B，镜头都从正面看，给两次录制相同的时长。"
+    ],
+    [
+      "操作",
+      "比较特效开关时，先关闭、再开启、最后恢复关闭，同一路线重复几轮。比较两个成品时，A、B、A 交替等长录制。在 GPU Usage（显卡用时）和 CPU Usage（处理器用时）分别记录每帧毫秒数，比较中位数和峰值。查卡顿时，在 CPU Usage 选尖峰帧，先比较 Scripts（脚本）、Physics（物理）、Rendering（渲染）哪一类比正常帧多花了时间。用 Timeline（时间轴）对照相邻帧，展开多出来的长段，切到 Hierarchy（调用层级）核对耗时和次数。"
+    ],
+    [
+      "怎样算成功",
+      "两组差值反复大于同组波动，才报告耗时差。不要用中位数掩盖偶发尖峰。若要判断是哪项造成的，单独停用它后记录耗时是否回落，恢复后能否复现。"
+    ],
+    [
+      "没成功先查什么",
+      "平台或图形接口不支持 GPU 采样时，把显卡耗时标为未知，不用 CPU 时间代替。线程在等待就先查它等谁。换序重测，排除发热降频。若改动写入烘焙资源，分开构建并核对画面。"
+    ]
+  ],
+  "term": "GPU Usage",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/ProfilerGPU.html",
+  "reference": [
+    "CPU 单帧时间轴与调用层级",
+    "https://docs.unity3d.com/cn/6000.0/Manual/ProfilerCPU.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

@@ -1,0 +1,40 @@
+{
+  "id": "depth-fade",
+  "kind": "文章",
+  "title": "处理透明表面与岸边的硬交线",
+  "summary": "如果半透明表面与不透明几何体相交，DepthFade 可按深度差柔化交线。先核实混合模式，单层水等其他路径不能直接照搬。",
+  "platform": "UE",
+  "related": [
+    "lab-pan",
+    "code-pan",
+    "skill-shader",
+    "panner",
+    "z-fight",
+    "fresnel"
+  ],
+  "topic": "贴图与遮罩",
+  "question": "怎样让水边与石头相交的硬线变柔和？",
+  "body": [
+    [
+      "准备",
+      "复制测试材质，给一个水平面使用 Translucent（半透明）模式。用不透明斜方块穿过平面，固定相机，记下没接节点时交线的位置。"
+    ],
+    [
+      "操作",
+      "把原透明度接到 DepthFade 的 Opacity 输入，把输出接回材质的 Opacity。只改 Fade Distance（淡化距离），从窄到宽各截一张图，再接回原信号。"
+    ],
+    [
+      "怎样算成功",
+      "只在交界附近的透明过渡随距离明显变宽，远离交界的区域保持原来的透明度，复原又变硬，说明淡化生效。"
+    ],
+    [
+      "没成功先查什么",
+      "如果调距离时交界没变化，先看这个输出是否真的接到了透明度，再确认对面是写入场景深度的不透明物体。整片都消失就检查原始透明度和淡化距离是否过大。只有反射边缘突变时，先确认是不是反射缺失。"
+    ]
+  ],
+  "term": "DepthFade",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/depth-material-expressions-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": "UE 5.8.4 空工程。在半透明材质中将常量经 DepthFade 的 Opacity 接到材质透明度，再切回原信号。淡化距离从 15 调到 45 并恢复到 100。仅验证接线和数值，未渲染岸边画面。"
+}

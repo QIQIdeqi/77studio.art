@@ -1,0 +1,42 @@
+{
+  "id": "texture-memory",
+  "kind": "文章",
+  "title": "纹理驻留内存",
+  "summary": "先用 Memory Profiler 快照找出大纹理，再单独测尺寸或压缩格式。安装包和源文件的大小不能代表运行时使用的内存。 优化模型使用的纹理时，要检查实际加载的贴图尺寸。只换成低模却还在用同一张贴图，不会自动减小这张纹理的分辨率。",
+  "platform": "Unity",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-measure",
+    "unity-profiler",
+    "overdraw"
+  ],
+  "topic": "性能与显存",
+  "question": "怎样量出一张纹理实际占用的内存？",
+  "body": [
+    [
+      "准备",
+      "用同一台目标设备，固定场景、镜头、画质和纹理流送设置。连接 Memory Profiler，等加载稳定后捕获快照。在 Unity Objects 里展开 Texture2D，按占用大小找出大项，分别记录两张纹理的名称、实际尺寸、格式和占用。渲染目标要另查 RenderTexture。"
+    ],
+    [
+      "操作",
+      "在副本选一张目标纹理。测缩图时，只把目标平台的 Max Size（尺寸上限）调到比实际尺寸小一档，保持压缩格式不变。若要测压缩，就恢复原尺寸，只换压缩格式。每次应用设置后重新构建，回到同一画面再取快照，最后恢复原设置复测。"
+    ],
+    [
+      "怎样算成功",
+      "核对同一纹理的实际尺寸、格式及内存变化。交替测几次，改动组下降超过同组波动，恢复后接近原值，才支持该改动节省内存。另看整组纹理总量和画质，不能把对象统计当成精确的独占显存。"
+    ],
+    [
+      "没成功先查什么",
+      "没变就检查平台覆盖是否生效、导入上限是否低于原图尺寸、真机是否支持该格式，以及两次实际加载的细节层级。"
+    ]
+  ],
+  "term": "Texture2D",
+  "url": "https://unity.com/cn/blog/engine-platform/inspecting-memory-with-the-new-memory-profiler-package",
+  "reference": [
+    "导入纹理时的平台覆盖与尺寸上限",
+    "https://docs.unity3d.com/cn/6000.0/Manual/class-TextureImporter-type-specific.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

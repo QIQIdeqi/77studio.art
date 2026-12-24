@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-reader="77">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niagara 实战实验室 01 · 回放与复现｜77 的技术美术实战</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cases.css">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body class="labPage">
+<header><a class="brand" href="./"><em>77</em> STUDIO</a><a href="./#projects">← 回到工程案例</a></header>
+<main>
+<section class="casePair labHero">
+<div><b>01　—　Niagara 实战实验室</b>
+<h1>同一团火花，<br>为什么每次都不同？</h1>
+<p>特效第二次播放，火花落点变了。是随机性，还是你截取了不同的一帧？跟我用两组粒子记录排查，学会给一次复测留下别人能核对的证据。</p>
+<p class="note77">适合刚开始做 UE 特效的美术和开发者。网页体验无需安装引擎。</p>
+<div class="go77"><a class="primary" href="./#track-niagara">先做 8 颗火花的小实验 →</a><a href="#outline">查看实战目录 ↓</a></div>
+</div>
+<div class="plot77" id="records">
+<div class="cap77"><b>TA12　/　UE 5.8.4 CPU 实测</b><span>第 60 步</span></div>
+<canvas width="920" height="600" aria-label="两轮各 32 个粒子的位置投影，详细对照数值见下方"></canvas>
+<div class="key77"><span>○ 基准 A · 第 1 轮</span><span id="other77"></span></div>
+<div class="switch77"><button aria-pressed="true">同条件复跑</button><button aria-pressed="false">只改种子偏移</button></div>
+<p id="reading77" role="status"></p>
+</div>
+</section>
+<section class="lesson77">
+<b>77 的排查笔记　 /　先看这组数据</b>
+<h2>平均高度接近，能说明落点相同吗？</h2>
+<p>不能。点击图上的「只改种子偏移」，再切回「同条件复跑」。我把每组 32 个位置逐一匹配，每个位置只算一次。这里记录的是同一采样步的位置集合，不能据此判断每个粒子走过的轨迹。</p>
+<p class="note77">图中是实测位置的 XZ 正视投影。重合数按原记录的三维坐标精度统计，圆点在屏幕上挨得近也可能前后相距很远。结论只适用于这组采样。</p>
+</section>
+<section class="lesson77" id="outline">
+<b>实战目录　 /　当前可体验</b>
+<h2>从第一次观察，到自己写下复测结论</h2>
+<a class="route77" href="./#track-niagara"><b>01</b><div><strong>固定镜头和时刻，只换种子</strong><p>用网页示意图判断火花落点有没有变化。</p></div><span>做实验 ↗</span></a>
+<a class="route77" href="#records"><b>02</b><div><strong>核对 32 个真实采样位置</strong><p>记录两次对照的重合数和平均高度，解释两项指标的区别。</p></div><span>看记录 ↑</span></a>
+<a class="route77" href="library.html?track=niagara#skill-motion" id="practice77"><b>03</b><div><strong>把复现条件写成检查单</strong><p>用专题配套的 AI 技能，列出引擎版本、种子、步长、采样时刻和复跑结果。</p></div><span>看技能 ↗</span></a>
+</section>
+<section class="lesson77">
+<b>体验范围　 /　免费预览</b>
+<h2>现在可以练到哪一步？</h2>
+<p>这一版开放网页实验、TA12 的两组对照和专题学习资料。你可以用一句话完成自测，说明这次改了什么、观察到什么，以及哪些原因还没有排除。</p>
+<p>完整 UE 示例工程、逐步搭建手册和离线核对脚本包仍在整理，当前不提供整包下载。没有购买、预订或付款流程。</p>
+<div class="go77"><a href="./#track-niagara" class="primary">进入 Niagara 专题 →</a><a href="./#projects">更多工程案例 ↗</a></div>
+</section>
+</main>
+<script src="case.js"></script>
+</body></html>

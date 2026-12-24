@@ -1,0 +1,39 @@
+{
+  "id": "gpu-memory",
+  "kind": "文章",
+  "title": "分项核对 GPU 驻留资源",
+  "summary": "UE 的 Render Resource Viewer（渲染资源查看器）可按所有者与类型检查 GPU 分配。共享资源总量不等于多放一个实例的新增显存。",
+  "platform": "UE",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-measure",
+    "ue-frame",
+    "ue-mask"
+  ],
+  "topic": "性能与显存",
+  "question": "怎么分开看模型和贴图占了多少显存？",
+  "body": [
+    [
+      "准备",
+      "在独立测试关卡固定机位、画质和分辨率，记下网格路径和材质实际引用的各张贴图路径。比较效果开关时保留同一资产，只改开关。比较资产本身时，依次测空场景、加入资产、移除资产。"
+    ],
+    [
+      "操作",
+      "从 Tools 打开 Render Resource Viewer，等加载稳定后刷新快照，筛选 Resident（驻留）。按网格路径找 Owner 和 LOD，把相关顶点与索引缓冲的 Size 相加。按各贴图自己的路径搜索，将纹理按唯一分配去重后另计。每次改动都要重新刷新。"
+    ],
+    [
+      "怎样算成功",
+      "网格、贴图各列一栏，另列共享或归属不明的资源。若问两栏里的占比，先统一单位，分母用两栏去重后的合计。比如网格 12 MiB、贴图 36 MiB，且彼此无重复，网格占 12 ÷ 48 = 25%，贴图占 75%。若问占整张显卡的比例，分母要换成显卡总容量。测开关就对照开启、关闭、再开启三份快照。只有相关分配反复随开关下降和恢复，才支持节省了这些显存。画面效果消失时，共享贴图可能仍驻留。"
+    ],
+    [
+      "没成功先查什么",
+      "不要把耗时变短当作显存下降。缓存、虚拟纹理或 Nanite 共享缓冲会影响差值。没有 Owner 的分配单列未知，不承诺得到单个实例的精确独占值。 场景切换后仍有资源驻留时，比较加载前、加载后和退出后同一时刻的快照。单次看到残留资源不足以判定泄漏。"
+    ]
+  ],
+  "term": "Render Resource Viewer",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/render-resource-viewer-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

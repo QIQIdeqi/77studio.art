@@ -1,0 +1,37 @@
+{
+  "id": "one-way",
+  "kind": "文章",
+  "title": "单向碰撞",
+  "summary": "单向碰撞只在指定方向阻挡。以下按横版平台从下往上穿、从上往下站立来验收。",
+  "platform": "通用",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-physics"
+  ],
+  "topic": "碰撞与寻路",
+  "question": "怎样验收能跳上去的单向平台？",
+  "body": [
+    [
+      "准备",
+      "复制场景，保留角色和一块平台，显示碰撞轮廓。先用普通实体平台确认角色会顶到下表面。"
+    ],
+    [
+      "操作",
+      "改成单向后从正下方起跳，越过顶面再落下。再从上方直接落下，最后在边缘和较高速度下重复。"
+    ],
+    [
+      "怎样算成功",
+      "上升不撞头，下降能站稳，静止几秒不下沉。恢复普通平台后应再次顶头。"
+    ],
+    [
+      "没成功先查什么",
+      "两面都挡就查是否叠了普通碰撞体，两面都穿就查阻挡方向和碰撞层。"
+    ]
+  ],
+  "term": "one_way_collision",
+  "url": "https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

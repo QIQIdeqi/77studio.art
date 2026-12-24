@@ -1,0 +1,40 @@
+{
+  "id": "ue-normal",
+  "kind": "文章",
+  "title": "法线贴图的凹凸方向",
+  "summary": "先验证法线的绿通道方向。它能影响光照明暗，但无法移动实际几何轮廓。",
+  "platform": "UE",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-shader",
+    "ue-mask",
+    "channels",
+    "roughness"
+  ],
+  "topic": "贴图与遮罩",
+  "question": "法线贴图看起来凹凸颠倒怎么办？",
+  "body": [
+    [
+      "准备",
+      "在不对称凹凸纹路的测试平面上固定法线贴图、UV、相机和斜射灯。灯从贴图的上方照下来，准备一张凹槽朝向明确的参考。"
+    ],
+    [
+      "操作",
+      "复制贴图，保持压缩和采样设置不变，只在纹理编辑器切换 Flip Green Channel（翻转绿通道）并保存副本。对比原图和副本，再把灯移到另一侧分别复测。"
+    ],
+    [
+      "怎样算成功",
+      "两种灯位下其中一个版本都与凹凸参考吻合，上下方向的亮暗随翻转反过来，才支持绿通道约定不一致。"
+    ],
+    [
+      "没成功先查什么",
+      "两版都怪时先换平坦法线，排除几何法线和切线、镜像 UV 的影响。不要同时在材质和贴图里反转两次。"
+    ]
+  ],
+  "term": "Flip Green Channel",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-asset-editor-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": "UE 5.8.4 空工程。新建纹理后保持法线贴图压缩，翻转绿通道选项从关到开再关，读回一致。只验证选项与压缩设置，未使用实际凹槽贴图渲染。"
+}

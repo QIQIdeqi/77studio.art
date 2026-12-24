@@ -1,0 +1,38 @@
+{
+  "id": "tile-preview",
+  "kind": "文章",
+  "title": "图案环绕预览",
+  "summary": "环绕预览会把当前画布重复显示，适合检查四角和接缝。",
+  "platform": "Krita",
+  "related": [
+    "lab-pan",
+    "code-pan",
+    "skill-shader",
+    "alpha"
+  ],
+  "topic": "贴图与遮罩",
+  "question": "如何在画布上预览四方连续的接缝？",
+  "body": [
+    [
+      "准备",
+      "先保存副本，缩小视图让周围能容纳多块画布。"
+    ],
+    [
+      "操作",
+      "在视图菜单寻找 Wrap Around Mode（环绕模式），开启后先对照画布左右两条边，再看上下接缝，最后检查四角交点。在副本里先选一段错开的线，沿跨边界的同一笔把两端连接起来。缩小看整片，再放大核对这一处。"
+    ],
+    [
+      "怎样算成功",
+      "相邻图案应连续，交点没有突兀十字。关闭后画布尺寸应保持原样。"
+    ],
+    [
+      "没成功先查什么",
+      "找不到该项时在快捷键设置搜索 Wrap，核对版本和当前绑定。"
+    ]
+  ],
+  "term": "Wrap Around Mode",
+  "url": "https://docs.krita.org/en/reference_manual/main_menu/view_menu.html",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

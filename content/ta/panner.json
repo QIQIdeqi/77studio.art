@@ -1,0 +1,40 @@
+{
+  "id": "panner",
+  "kind": "文章",
+  "title": "让水纹沿 UV 方向流动",
+  "summary": "要让水波纹看起来在流动，先让现有水纹贴图沿一个方向平移。Panner 让采样坐标随时间偏移。假设水平偏移为 +0.25，原来 U = 0.25 的位置现在读取 U = 0.50 的纹理。原本在 0.50 的亮点就出现在 0.25，所以图案往采样偏移的反方向走。",
+  "platform": "UE",
+  "related": [
+    "lab-pan",
+    "code-pan",
+    "skill-shader",
+    "depth-fade",
+    "fresnel",
+    "tile-preview"
+  ],
+  "topic": "水体与坐标",
+  "question": "水纹往反方向流，先改哪个参数？",
+  "body": [
+    [
+      "准备",
+      "用带箭头的可平铺贴图替代水纹，在静止平面上看基础色，保持相机和 UV 缩放不动。"
+    ],
+    [
+      "操作",
+      "把纹理坐标接进 Panner 的 Coordinate，输出接到贴图 UV。先设 Speed X 为 0.25、Y 为 0，比较第 0 秒和第 1 秒的位置。保持其他参数不变，只把 X 取反改为 −0.25 重试，再令 X 为零，只调 Y。"
+    ],
+    [
+      "怎样算成功",
+      "每次只有一个方向移动，反号后方向反过来，速度都归零时完全停止，再换回水纹。"
+    ],
+    [
+      "没成功先查什么",
+      "出现接缝先检查平铺和寻址。完全不动先确认时间在推进、输出接入的是正在显示的那张纹理。"
+    ]
+  ],
+  "term": "Panner",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinates-material-expressions-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": "UE 5.8.4 材质实验。先检查 Panner 与贴图 UV 的实际接线，再用 64 × 16 的灰阶渐变离屏渲染。1 秒时，水平速度为 0、+0.25、−0.25，暗线分别落在第 0、48、16 列。正向走满 4 秒回到第 0 列。含时间归零共 5 组，读回中间一行的 320 个采样值，与本页函数计算结果一致。"
+}

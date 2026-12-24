@@ -1,0 +1,37 @@
+{
+  "id": "skeleton",
+  "kind": "文章",
+  "title": "骨架交换中的坐标与参考姿势",
+  "summary": "以下按 Blender 到 UE 的 FBX 流程排查。坐标转换影响场景朝向，参考姿势是骨架的基准姿态。整体转向与局部扭曲是线索，不能单凭外观定因。",
+  "platform": "Blender UE",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-mesh"
+  ],
+  "topic": "建模与烘焙",
+  "question": "骨架从 Blender 到 UE 后方向不对怎么办？",
+  "body": [
+    [
+      "准备",
+      "先确认是带骨架的 FBX 角色。静态模型只查整体轴向，跳过下文的骨架与参考姿势步骤。在 Blender 切到静置姿势，截下正面和侧面，标明朝前和朝上方向。用副本导出同一份 FBX，在 UE 空目录导入为新骨架，不覆盖原资产，先不播放动画。"
+    ],
+    [
+      "操作",
+      "① 有 Convert Scene（转换场景）时，仅切换它另导一份，看根骨和身体整体朝向。② 恢复原设置，若动画第 0 帧确实是约定的绑定姿势，仅切换 Use T0As Ref Pose（用第 0 帧作参考姿势）另导一份。否则直接对照两端静置姿势下肩、肘和手腕的相对方向。"
+    ],
+    [
+      "怎样算成功",
+      "只改坐标转换，整个角色一起转且关节相对姿势不变，优先查轴向。整体朝向正确，局部扭曲随参考姿势改变而消失，优先查绑定基准。复原后重现才支持判断。"
+    ],
+    [
+      "没成功先查什么",
+      "骨头位置正确而皮肤扭，检查权重。仅播放才扭就另查动画重定向。若没有这些 FBX 选项，先对比静态截图，提供导入器和版本再定位。"
+    ]
+  ],
+  "term": "Convert Scene",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-import-options-reference-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

@@ -1,0 +1,39 @@
+{
+  "id": "godot-profiler",
+  "kind": "文章",
+  "title": "在性能图中定位卡顿帧",
+  "summary": "先用性能分析器看帧时间。平均帧率正常时，少数特别长的帧也会造成卡顿。",
+  "platform": "Godot",
+  "related": [
+    "lab-budget",
+    "code-budget",
+    "skill-measure",
+    "overdraw",
+    "fps"
+  ],
+  "topic": "性能与显存",
+  "question": "如何在 Godot 帧时间曲线里找到一次卡顿？",
+  "body": [
+    [
+      "准备",
+      "固定场景和角色路线，先跑一遍让资源加载完成，记下卡顿发生的位置。 要比较角色数量、灯光或远景细节时，把角色减半试一次并恢复，然后单独关掉一组灯，再单独简化背景。每次只改一项。"
+    ],
+    [
+      "操作",
+      "调试运行时打开 Debugger 中的 Profiler，开始采样，重复同一段路线。在 Frame Time 图上点选尖峰帧并与附近稳定帧比较，查看脚本函数和物理处理各自多花了多久。"
+    ],
+    [
+      "怎样算成功",
+      "如果同一项在多次尖峰都上升，只在副本禁用这一项再跑。尖峰减小且恢复后再次出现，才支持该项造成卡顿。"
+    ],
+    [
+      "没成功先查什么",
+      "若脚本和物理均无明显变化，另查渲染消耗、资源加载和同步等待。不要把总帧时间直接当成脚本耗时。"
+    ]
+  ],
+  "term": "Frame Time",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

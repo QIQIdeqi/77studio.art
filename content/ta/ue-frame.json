@@ -1,0 +1,40 @@
+{
+  "id": "ue-frame",
+  "kind": "文章",
+  "title": "测出一次改动多花几毫秒",
+  "summary": "先把耗时分成游戏逻辑、渲染提交和显卡三部分。要知道一个效果花多少时间，需要在同一段画面里开关对照。",
+  "platform": "UE",
+  "related": [
+    "lab-budget",
+    "code-budget",
+    "skill-measure",
+    "gpu-memory",
+    "overdraw",
+    "fps"
+  ],
+  "topic": "性能与显存",
+  "question": "在 UE 怎么测出打开一个效果贵了几毫秒？",
+  "body": [
+    [
+      "准备",
+      "准备只差目标效果开关的两组。固定设备、画质、分辨率和镜头轨迹。让资源先加载完，记录是否限帧、是否开启垂直同步。"
+    ],
+    [
+      "操作",
+      "在允许控制台的 UE 测试环境运行 stat unit。先关、再开、再关，各跑同一段，分别记录 Frame（整帧）、Game（游戏线程）、Draw（渲染线程）、GPU（显卡）的毫秒值。每组多次取中位数，用开启组减关闭组。比较两个不同的效果时，把开关顺序改成只开 A、只开 B、再只开 A。用 B 组的中位数减 A 组的中位数，正数表示 B 更慢。"
+    ],
+    [
+      "怎样算成功",
+      "两次关闭的耗时接近，开启后的差值反复超过波动范围，才报告实测增量。线程可以并行，不能把四个数加起来。GPU 增加而整帧不变，也要保留两列数字。"
+    ],
+    [
+      "没成功先查什么",
+      "若波动比差值大，先固定时间段重测。再单独降低渲染分辨率，GPU 下降而 Game 居高时优先查逻辑。缺少 GPU 数据时别把空值当零。"
+    ]
+  ],
+  "term": "stat unit",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

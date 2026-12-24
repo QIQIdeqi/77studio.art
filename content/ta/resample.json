@@ -1,0 +1,42 @@
+{
+  "id": "resample",
+  "kind": "文章",
+  "title": "曲线等距重采样",
+  "summary": "Resample 可以按长度重采样。沿曲线的距离和两点间的直线距离不同。 这样得到的是沿曲线分布的采样点。如果要做沿路线的点云，先检查这些点的位置。这里不处理面或体积内部的散点。",
+  "platform": "Houdini",
+  "related": [
+    "lab-duration",
+    "code-duration",
+    "skill-motion",
+    "camera",
+    "pose"
+  ],
+  "topic": "动画与粒子",
+  "question": "弯路上的围栏怎样排得一样远？",
+  "body": [
+    [
+      "准备",
+      "保留一条直线和一条弯线，固定总长度与目标间距，先显示采样点，不复制模型。 在起伏地形上，先沿地表画一条围栏路径，拐弯处、坡顶和坡脚补点。从侧面看，贴地后再重采样。这里按地表路径分段，俯视图上的投影间距可能不同。"
+    ],
+    [
+      "操作",
+      "曲线接入 Resample。选 Even Length Segments，测量方式用 Along Arc，打开 Maximum Segment Length，填入目标间距。将要重复的模型接到 Copy to Points 的第一个输入，采样点接第二个输入。先检查落点，再调朝向。"
+    ],
+    [
+      "怎样算成功",
+      "沿原曲线累计长度。假设四个采样点的累计长度是 0、2、4、5，那么弧长间距为 2、2、1。尾段单列，其余间距应在容差内，复制出的模型应各自落在采样点上。 再把目标间距减半，记录点数、复制数量和同一机位的渲染耗时。若拐角轮廓没有可见改善却多画了很多物体，就保留较疏的一组。点数增加不保证精度或性能会改善。"
+    ],
+    [
+      "没成功先查什么",
+      "如果要求最后一段也一样长，可以打开 Even Last Segment Same Length，让各段略缩短。弯处两点的直线距离变短不代表沿曲线的间距不均。 若围栏悬空，先检查路径有没有跨过凹坑。补点让路径贴合地形，再重采样和复测间距。"
+    ]
+  ],
+  "term": "Even Length Segments",
+  "url": "https://www.sidefx.com/docs/houdini/nodes/sop/resample.html",
+  "reference": [
+    "Copy to Points",
+    "https://www.sidefx.com/docs/houdini/nodes/sop/copytopoints.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

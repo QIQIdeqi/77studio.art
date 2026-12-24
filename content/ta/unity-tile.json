@@ -1,0 +1,39 @@
+{
+  "id": "unity-tile",
+  "kind": "文章",
+  "title": "瓦片地面与角色的二维碰撞",
+  "summary": "先分清地面有没有碰撞轮廓，以及角色能否被它挡住。Unity 的瓦片图像可见，不代表它已生成二维碰撞。",
+  "platform": "Unity",
+  "related": [
+    "lab-filter",
+    "code-filter",
+    "skill-physics",
+    "unity-light",
+    "one-way"
+  ],
+  "topic": "碰撞与寻路",
+  "question": "角色为什么从 Unity 的瓦片地面掉下去？",
+  "body": [
+    [
+      "准备",
+      "复制场景，铺三块同种地砖，在上方放一个带 Dynamic Rigidbody 2D 和 Box Collider 2D 的测试方块。先让它落到普通 Box Collider 2D 地面，确认重力和阻挡有效。"
+    ],
+    [
+      "操作",
+      "把普通地面移开，在画地面的 Tilemap 对象上检查 Tilemap Collider 2D。选中组件看 Scene 里的绿色轮廓。没有轮廓就检查 Tile 资源的 Collider Type 是否为 None。用一块设为 Grid 的实心测试瓦片对照。"
+    ],
+    [
+      "怎样算成功",
+      "方块能停在轮廓上，删除中间一格再从缺口上方落下应能通过。若方块能站住、角色仍穿过，优先查角色自己的移动与碰撞。"
+    ],
+    [
+      "没成功先查什么",
+      "有轮廓还穿过时，确认双方都是 2D 组件、用于阻挡的碰撞器没勾 Is Trigger、图层能互相碰撞，再排查脚本是否直接改坐标。"
+    ]
+  ],
+  "term": "Tilemap Collider 2D",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d.html",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

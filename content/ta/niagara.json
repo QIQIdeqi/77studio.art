@@ -1,0 +1,40 @@
+{
+  "id": "niagara",
+  "kind": "文章",
+  "title": "让粒子重播能够对照",
+  "summary": "要让 Niagara 每次播放的粒子轨迹尽量重合，先在发射器启用确定性，再用相同初始状态重放。固定种子只能让同一套随机序列可复现。还要保证参与随机计算的发射器、输入和时间步长一致。",
+  "platform": "UE",
+  "related": [
+    "lab-duration",
+    "code-duration",
+    "skill-motion",
+    "ue-frame",
+    "overdraw",
+    "random"
+  ],
+  "topic": "动画与粒子",
+  "question": "Niagara 里怎样固定每次播放的粒子轨迹？",
+  "body": [
+    [
+      "准备",
+      "复制 Niagara 系统，先只保留一个发射器。固定起始位置、初速度、外部参数、相机和模拟步长。第一遍录下出生帧和几个相同时间点。 可以选一段夜战火花，固定挥剑和触发帧。只比较离剑尖最近的一束，别把镜头抖动算成粒子的差异。"
+    ],
+    [
+      "操作",
+      "在发射器属性中启用 Determinism（确定性），设置固定 Random Seed（随机种子）。每次重播前都重置到相同的初始状态。把两段录像停在同一帧，比较同一个粒子的位置和运动方向。最后只换种子做反例。"
+    ],
+    [
+      "怎样算成功",
+      "相同种子下位置与方向可重复，换种子后随机部分改变，才说明随机序列受控。不能由此推断跨硬件逐像素一致。"
+    ],
+    [
+      "没成功先查什么",
+      "从出生就不同先查模块是否继承发射器的随机设置。后来才分叉就暂时关闭碰撞和外部事件，逐一恢复。"
+    ]
+  ],
+  "term": "Determinism",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/emitter-settings-reference-for-niagara-effects-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "first-frame",
+  "kind": "课程",
+  "title": "定位游戏掉帧",
+  "summary": "先看帧时间，再对照覆盖面积。按自己的引擎选最后一步。把同一小段游戏录两次，标出帧率出现问题时最慢的一帧。完成练习后，用相同镜头验证你改动的那一项是否真的省时间。 这里先查画面掉帧造成的不流畅。输入延迟和网络延迟要另外测量。",
+  "platform": "通用",
+  "related": [
+    "fps",
+    "overdraw",
+    "ue-frame",
+    "unity-profiler",
+    "godot-profiler"
+  ],
+  "topic": "入门路径"
+}

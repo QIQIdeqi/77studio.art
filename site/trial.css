@@ -1,0 +1,80 @@
+.gate{color-scheme:dark;background:#0b1011;color:#eef5ef;font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;display:grid;place-items:center;min-height:100svh;margin:0}
+.gate *{box-sizing:border-box}
+.gate main{width:min(510px,90vw);padding:32px 0}
+.gate .stamp,.gateScene,.gate form div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stamp strong{font:bold 20px Arial;letter-spacing:-.035em}
+.stamp i,.gate a{color:#caff23}
+.stamp i{font-size:1.25em}
+.stamp span,.gate small{font-size:14px;color:#b3c3c1}
+.gateScene{height:clamp(160px,26vh,280px);isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(115deg,#12353b,#162424 70%);border-radius:16px;margin:26px 0 20px;align-items:flex-end;padding:17px 22px;font:13px "Microsoft YaHei",sans-serif}
+.gateScene:before,.gateScene:after,.gateScene div{position:absolute;content:"";z-index:-1;inset:0}
+.gateScene:before{background:linear-gradient(90deg,#a1c3c518 1px,transparent 1px),linear-gradient(#a1c3c518 1px,transparent 1px);background-size:32px 32px}
+.gateScene div{border-radius:50%;width:60%;aspect-ratio:1;inset:10% auto auto 22%;background:radial-gradient(circle at 31% 12%,#fff8cc 0,#dfff61 7%,transparent 33%),repeating-radial-gradient(ellipse at 22% 23%,#05101540 0 1px,transparent 2px 6px),radial-gradient(circle at 26% 16%,#e9ff74,#498967 25%,#26443e 49%,#0a1416 64%,#4dcaca 78%);box-shadow:0 0 66px #dfff6826,inset -5px -6px 18px #7bfcff}
+.gateScene:after{background:linear-gradient(transparent 55%,#0a191bf5)}
+.gate h1{font-size:clamp(23px,5.1vw,32px);margin:0}
+.gate p{margin:.45rem 0 1rem;color:#bfd1d1}
+.gate form div{margin-top:6px}
+.gate button,.gate input{font:inherit;border-radius:9px;padding:11px 14px;border:1px solid #405452}
+.gate input{background:#131c1b;min-width:0;flex:1}
+.gate button{color:#0b120f;background:#caff23;cursor:pointer;font-weight:bold;border:0}
+.gate button:hover{background:#e5ff96}
+.gate #error{font-size:14px;min-height:1.6em;color:#ffbd8e;margin-bottom:0}
+.gate a{display:block;font-size:14px;margin-top:14px}
+.gate :focus-visible,.mission button:focus-visible,.trialVotes button:focus-visible{outline:2px solid #85edf3;outline-offset:3px}
+#heroAsk+.actions .startTrial{color:var(--green)}
+#heroAsk+.actions [data-coach]{color:var(--lake);font-size:inherit;padding:5px 0}
+#trialLab{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:5%;padding:clamp(40px,5vw,88px) 7%;background:#0f1617;border-block:1px solid #283332;scroll-margin-top:68px}
+.labIntro small{color:var(--green);letter-spacing:.07em}
+#trialLab h2{font-size:clamp(25px,2.05vw,42px);line-height:1.45;margin:.5em 0 .35em}
+.labIntro p{color:var(--mist);font-size:1rem;max-width:25em;line-height:1.8}
+.labIntro button,.labIntro a{color:var(--lake);padding:10px 18px 10px 0;font-size:.93rem}
+.labRoutes a{display:flex;align-items:center;gap:1.3rem;border-bottom:1px solid var(--line);padding:1rem .4rem;font-size:clamp(16px,1.2vw,24px);font-weight:600}
+.labRoutes a:first-child{border-top:1px solid var(--line)}
+.labRoutes a:hover,.labRoutes b{color:var(--green)}
+.labRoutes a:hover i{filter:brightness(1.35)}
+.labRoutes small{display:block;font-weight:400;color:var(--mist);font-size:14px;margin-top:.35rem}
+.labRoutes b{margin-left:auto;font-size:1rem;white-space:nowrap}
+.labRoutes i{display:block;width:96px;height:62px;flex-shrink:0;border-radius:7px;background-color:#182e2d}
+.flowIcon{background:repeating-radial-gradient(ellipse 80px 40px at 16% -20%,#99fbdfaa 1px,transparent 3px 10px),linear-gradient(34deg,#082334,#33838a)}
+.frameIcon{background:radial-gradient(circle at 54% 50%,#fffeca 2%,#ffd26799 6%,transparent 38%),repeating-conic-gradient(from 13deg at 54% 50%,#eca649 0 1deg,transparent 2deg 23deg),radial-gradient(ellipse at center,#844717,#261914)}
+.lineIcon{background:radial-gradient(circle at 32% 50%,#ddff75 0 5px,transparent 6px),linear-gradient(#caff2388,#caff2388) center/76% 2px no-repeat,repeating-linear-gradient(90deg,#baf79730 0 1px,transparent 1px 12.5%) center/76% 32% no-repeat}
+.missionHead,.mission{background:#162223;border:1px solid #364c4d;border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0;line-height:1.75}
+.missionHead{scroll-margin-top:88px}
+.missionHead b,.mission a{color:var(--green)}
+.missionHead p,.mission p{margin:.45rem 0 0;font-size:1rem}
+.mission p[role=status]{color:#ffcf8e}
+.mission p:empty{display:none}
+.mission small,.mission a{display:block;font-size:.9rem;margin-top:.55rem}
+.mission small,.trialVotes span{color:var(--mist)}
+.missionButtons,.trialVotes,.stepBtns{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
+.trialVotes{border-top:1px solid #354847;padding-top:.9rem;font-size:.94rem}
+.mission button,#assistant .stepBtns button{border-radius:7px;background:#223334;border:1px solid #4a6464;padding:.6em .9em;color:var(--lake);font-size:.92rem;min-height:42px;line-height:1.45}
+.missionButtons button:first-child:nth-last-child(2),#assistant .stepBtns button:nth-of-type(2){background:var(--green);border-color:var(--green);color:#0a1713;font-weight:bold}
+.mission button:hover,#assistant .stepBtns button:hover{border-color:var(--green)}
+#assistant .goalChoices{display:grid;gap:8px;width:100%}
+#assistant .goalChoices button{text-align:left;background:#172729;padding:12px;line-height:1.55;white-space:normal}
+#assistant .goalChoices small{display:block;color:var(--mist);margin-top:4px;font-size:14px}
+#assistant .pickGoal{color:var(--lake)}
+#assistant .pickGoal[aria-pressed=true]{color:var(--green)}
+@media(max-width:820px){
+ #trialLab{grid-template-columns:1fr;gap:16px;padding:32px 5%}
+ .labIntro p{max-width:none;margin:.4rem 0}
+ .labRoutes i{width:64px;height:54px}
+ .labRoutes a{gap:.8rem;padding:14px 0}
+ .labRoutes small{font-size:13px}
+ .labRoutes b{font-size:14px}
+ #assistant .aihead{gap:12px}
+ .missionHead,.mission{padding:.9rem}
+}
+@media(max-width:480px){
+ .gate form div{display:grid;grid-template-columns:1fr}
+ #assistant .aihead{gap:9px;padding:9px 10px}
+ #assistant .aihead strong{font-size:15px}
+ #assistant .aihead button:not(#dismiss){padding:4px 0;font-size:14px}
+ .labRoutes i{width:42px;height:46px}
+ .labRoutes a{font-size:15px;gap:10px}
+ #trialLab h2{font-size:22px}
+ .labRoutes b{font-size:12px}
+ .labRoutes a:has(b:not(:empty)) span{text-wrap:balance}
+ .labRoutes small{font-size:12px}
+}

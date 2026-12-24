@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-reader="77">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>技术美术知识库 · 77 STUDIO</title>
+<meta name="description" content="77 的技术美术实战。跟着对照实验学会找出画面问题，在线提问、核对源码与练习结果。">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tutor.css"><link rel="stylesheet" href="tracks.css">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="trial.css">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body class="shelfPage">
+<a href="#main" class="skip">跳到正文</a>
+<header><a class="brand" href="./" aria-label="77 STUDIO 首页"><em>77</em> STUDIO</a>
+<nav aria-label="主导航"><a href="./">首页</a><a class="active" href="library.html">知识库</a><a href="./#projects">实战项目</a></nav>
+<button class="outline download" data-tutor>问资料助教</button></header>
+<main id="main" class="shelf">
+<section class="mast">
+<div><h1>技术美术知识库</h1>
+<p>搜你看到的现象，也可以直接问助教。</p>
+<form role="search" id="searchForm"><input id="query" type="search" maxlength="90" autocomplete="off" placeholder="搜问题、引擎或节点名" aria-label="搜索公开知识库"><button class="primary">搜索</button></form>
+<div id="quick">试试 <button>卡顿</button><button>高光</button><button>粒子</button><button>碰撞</button></div></div>
+<a class="feature" href="#lab-light"><div class="art face"></div><span>动手试一试<strong>拖动粗糙度，看高光怎么变</strong></span></a>
+</section>
+<section class="path" aria-labelledby="pathTitle"><div class="row"><h2 id="pathTitle">第一次来，从这里开始</h2><button id="courses">全部路线</button></div>
+<div class="paths">
+<a href="#first-start"><b>零基础第一课</b><span>不用装软件，拖动滑杆看懂插值和采样</span></a>
+<a href="#first-light"><b>角色光照</b><span>对照灰球，找出脸部泛油的原因</span></a>
+<a href="#first-frame"><b>游戏掉帧</b><span>记录耗时，分清逻辑与渲染负担</span></a>
+<a href="#first-water"><b>水面制作</b><span>从水纹方向做到岸边过渡</span></a>
+</div>
+</section>
+<section aria-label="资料列表" id="all">
+<div id="types" aria-label="按类型筛选"></div>
+<div class="row filters"><div id="count" aria-live="polite"></div><button id="reset" hidden>清除筛选</button><select id="platform" aria-label="软件筛选"><option value="">全部软件</option></select></div>
+<button data-tutor data-search id="askSearch" hidden>把搜索内容带到资料助教　↗</button>
+<div id="list"></div>
+<button id="moreItems" class="outline">加载更多</button>
+</section></main>
+<footer><span>77 STUDIO</span><a href="privacy.html">隐私与使用说明</a><a href="./">返回首页 ↑</a></footer>
+<dialog id="reader" aria-labelledby="title">
+<div class="readerbar">
+<button id="previous" aria-label="返回上篇">← 上篇</button>
+<button id="start" aria-label="回到开头">↑ 开头</button>
+<button id="font" aria-label="切换字号" aria-pressed="false">Aa</button>
+<button id="star" aria-pressed="false">收藏</button>
+<button id="ask" disabled>问资料助教</button><button id="dismissReader" aria-label="关闭阅读器">×</button>
+<progress max="1" value="0" aria-label="阅读进度"></progress></div>
+<div class="paper">
+<article id="read"><div id="meta"></div><h2 id="title" tabindex="-1"></h2><p id="lede"></p>
+<details id="jump"><summary>本页目录与配套资料</summary><div></div></details><div id="content"></div>
+<section id="nextSteps"><h3>接着练</h3><div id="related"></div></section>
+</article>
+<aside aria-label="本页内容"><strong>本页内容</strong><div id="outline"></div><div id="sideLinks"></div></aside>
+</div>
+</dialog>
+<script src="library-data.js"></script><script src="labs.js"></script><script src="tracks.js"></script><script src="reader.js"></script><script src="lookup.js"></script>
+</body></html>

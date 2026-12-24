@@ -1,0 +1,42 @@
+{
+  "id": "godot-ui",
+  "kind": "文章",
+  "title": "定位界面偏移与父级裁切",
+  "summary": "在 Godot 的 Control 界面里，锚点决定参照父矩形的什么位置，偏移量决定离锚点多远。父级开启 Clip Contents 时，超出父矩形的部分会被裁掉。",
+  "platform": "Godot",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-layout",
+    "light2d",
+    "mask"
+  ],
+  "topic": "界面布局",
+  "question": "小地图图标只显示一半，怎样排查锚点？",
+  "body": [
+    [
+      "准备",
+      "在副本固定一组宽屏和窄屏尺寸。运行时从远程场景树找到受影响的控件和各级父控件，记下矩形边界。若对象是世界中的 Sprite2D，先确认它是否真的属于这套界面。"
+    ],
+    [
+      "操作",
+      "逐级暂关一个父 Control 的 clip_contents，找到图标恢复的那一级，再还原。回到子控件布局，核对左右上下四个 Anchor 和 Offset。选和目标位置一致的锚点预设。贴一个角时，左右两个锚点一起设为 0（靠左）或 1（靠右），上下两个锚点一起设为 0（靠上）或 1（靠下）。例如右下角四个值都为 1。用偏移保持尺寸并留出边距。"
+    ],
+    [
+      "怎样算成功",
+      "恢复裁切后两种尺寸都能看到完整图标，预期贴边距离不变。若关裁切也没变化，改查位置、可见性和遮挡。"
+    ],
+    [
+      "没成功先查什么",
+      "如果父级是 Container，布局可能会被重新计算。先改容器的对齐、最小尺寸或伸缩设置，再检查图标。"
+    ]
+  ],
+  "term": "clip_contents",
+  "url": "https://docs.godotengine.org/en/stable/classes/class_control.html",
+  "reference": [
+    "锚点、偏移和父级尺寸变化",
+    "https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html"
+  ],
+  "supplements": [],
+  "test": "Godot 4.7.2 布局与点击测试。控件固定在四个角，分别试了宽屏、窄屏和恢复原尺寸。12 种组合里控件都保持 42 × 32 像素，水平边距 9、垂直边距 13 像素。越界按钮只在父级关闭裁切时收到点击。"
+}

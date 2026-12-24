@@ -1,0 +1,52 @@
+{
+  "id": "godot-tile",
+  "kind": "文章",
+  "title": "给图块补上碰撞形状",
+  "summary": "Godot 4 的 TileMapLayer 用图块上定义的物理形状参与碰撞。先判断图块本身有没有形状，再检查图层和角色。碰撞形状决定能否挡住物体。图块的外观来自贴图，单改物理形状无法修复显示错误。",
+  "platform": "Godot",
+  "related": [
+    "lab-filter",
+    "code-filter",
+    "skill-physics",
+    "mask",
+    "one-way",
+    "navigation"
+  ],
+  "topic": "碰撞与寻路",
+  "question": "怎样给 Godot 图块添加碰撞轮廓？",
+  "body": [
+    [
+      "准备",
+      "复制场景和 TileSet 资源，在 TileMapLayer 画三块同种地砖。上方放带 CollisionShape2D 的 RigidBody2D 测试方块，先确认它能落在普通静态碰撞体上。"
+    ],
+    [
+      "操作",
+      "选 TileMapLayer，打开它的 TileSet 资源，在 Physics Layers 添加物理层。回到图块编辑区，选对应图块，在刚建的物理层里画覆盖砖面的碰撞多边形。确认图层启用碰撞，再开可见碰撞形状运行。"
+    ],
+    [
+      "怎样算成功",
+      "三块砖都有轮廓、方块能停住。放大看相邻砖的轮廓边界是否对齐，既没有空隙也没有重叠。分别在砖面和两条接缝的正上方落下测试方块。擦掉中间一块再运行，足够小的测试方块应从缺口落下。"
+    ],
+    [
+      "没成功先查什么",
+      "缺少轮廓就查是否画到了另一种图块。有轮廓仍穿透就核对角色的碰撞掩码和图块物理层，检查角色是否跳过物理直接改坐标。如果只有接缝会漏，先水平挪动落点，再固定落点分别改变释放高度或物理更新频率，每次只改一项并恢复重试。射线命中砖面也要用真实方块验证。"
+    ],
+    [
+      "如果碰撞轮廓属于独立墙体",
+      "在 Godot 4 里，独立的二维静态物体可以用 StaticBody2D。\n先复制场景。在墙上方放一个带碰撞形状的 RigidBody2D 测试方块。\n选中墙的 StaticBody2D，在下面加 CollisionPolygon2D（碰撞多边形）。在二维视图沿墙体边界依次点选，点回起点闭合轮廓。保持实心模式，打开可见碰撞形状再运行。\n方块应停在墙顶，移开墙体后落下，恢复原位后又能停住。\n看不到轮廓时确认多边形已闭合，且确实是静态物体的子节点。有轮廓仍漏过时，核对方块的碰撞掩码和墙的物理层。"
+    ]
+  ],
+  "term": "physics layer",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html",
+  "reference": [
+    "二维碰撞轮廓与实心模式",
+    "https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_2d.html"
+  ],
+  "supplements": [
+    [
+      "创建并运行当前场景",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+    ]
+  ],
+  "test": "Godot 4.7.2 与 4.8 实测。方块从中间地砖正上方落下时停在 Y = 123.30。挖空中间一格或关闭碰撞后落到 Y = 418.92，恢复后停回原位。4.8 中用独立的实心静态多边形也验证了移开和放回的效果。砖面中央通过后，还要单独测接缝。"
+}

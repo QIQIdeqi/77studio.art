@@ -1,0 +1,42 @@
+{
+  "id": "pause",
+  "kind": "文章",
+  "title": "暂停时的全局音频与单个声源",
+  "summary": "先区分游戏暂停、全局音频暂停和单个音源暂停。只改游戏时间缩放不足以证明音乐已暂停。",
+  "platform": "Unity",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-audio",
+    "unity-ui",
+    "lifetime"
+  ],
+  "topic": "音频播放",
+  "question": "按下暂停以后，怎样只保留菜单音效？",
+  "body": [
+    [
+      "准备",
+      "在副本循环播放一段音乐，记下播放它的 AudioSource（音源）和当前位置。加一段容易区分的音效作对照。"
+    ],
+    [
+      "操作",
+      "先让音乐音源 Pause()，再用 UnPause() 恢复，确认选对音源。在脚本中让 menu 指向菜单的 AudioSource，普通音源的 ignoreListenerPause 保持 false。进入暂停界面执行 menu.ignoreListenerPause = true; AudioListener.pause = true; 返回游戏时执行 AudioListener.pause = false; 菜单音源的标志不会随场景保存，新建音源时要重新设置。"
+    ],
+    [
+      "怎样算成功",
+      "单独暂停应只停音乐。打开暂停界面，场景音乐停下，点击按钮仍能听到菜单音效。关闭界面，音乐从暂停的位置继续。"
+    ],
+    [
+      "没成功先查什么",
+      "暂停选定音源仍能听到同样的音乐，先查重复音源或其他播放系统。若要保留菜单音效，只让菜单音源忽略全局暂停。"
+    ]
+  ],
+  "term": "ignoreListenerPause",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioListener-pause.html",
+  "reference": [
+    "音源的暂停例外",
+    "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-ignoreListenerPause.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

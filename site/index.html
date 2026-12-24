@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-reader="77">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>77 STUDIO · 技术美术、工具与独立游戏</title>
+<meta name="description" content="77 的技术美术实战。跟着对照实验学会找出画面问题，在线提问、核对源码与练习结果。">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tutor.css"><link rel="stylesheet" href="tracks.css"><link rel="stylesheet" href="cases.css">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="trial.css">
+</head>
+<body class="front">
+<a href="#main" class="skip">跳到正文</a>
+<header>
+<a class="brand" href="#home" aria-label="77 STUDIO 首页"><em>77</em> STUDIO</a>
+<nav id="nav" aria-label="主导航"><a href="#ta">技术美术</a><a href="#tools">生产力及工具</a><a href="#game">独立游戏</a></nav>
+
+
+<button class="outline download" data-tutor>问资料助教</button>
+<button id="menu" aria-label="切换导航" aria-expanded="false" aria-controls="nav">☰</button>
+</header>
+<main id="main">
+<div id="start77">
+<div class="hello77"><h1>77 的工作室</h1><p>技术美术师，独立游戏开发者</p></div>
+<div class="doors77">
+<a href="#ta"><img src="form.webp" alt="" fetchpriority="high"><div><small><span>01</span>Technical Art</small><h2>技术美术</h2><p>特效、渲染与性能分析</p></div></a>
+<a href="#tools"><img src="fold.webp" alt=""><div><small><span>02</span>Productivity &amp; Tools</small><h2>生产力及工具</h2><p>群智工坊与 AI 工具</p></div></a>
+<a href="#game"><img src="maze.webp" alt=""><div><small><span>03</span>Indie Games</small><h2>独立游戏</h2><p>游戏作品与开发手记</p></div></a>
+</div>
+</div>
+<div id="ta" hidden><section id="home" aria-label="技术美术实战">
+<div id="scene" aria-hidden="true"><div class="art forest"></div></div>
+<div class="intro">
+<b>工程实录　/　林间浅湖</b>
+<h2>如何让瀑布自然分流？</h2>
+<p>水帘像一堵墙，问题出在哪儿？<br>我固定镜头，只改瀑口的岩石布局，对比水流的变化。</p>
+<a class="spot77" href="#projects">看改造前后 ↘</a>　<a class="spot77" href="niagara.html">Niagara 实验室 01 ↗</a>
+<form id="heroAsk"><input required maxlength="300" aria-label="向 AI 助教提问" placeholder="UE 角色像塑料，怎么排查？" autocomplete="off"><button>问资料助教</button></form>
+<div class="actions"><a href="#trialLab" class="startTrial">3 分钟体验</a><a href="#tracks">核心专题</a><a href="library.html#first-start">零基础第一课</a><a href="library.html">逛知识库</a></div>
+<small class="availability">浏览器内检索公开资料，不上传问题</small>
+</div>
+<div class="controls"><button id="caption" aria-live="polite" data-open="3">森林湖泊 · 场景渲染</button><button aria-label="上一张" id="prev">‹</button><button aria-label="下一张" id="next">›</button></div>
+</section>
+<section class="block" id="tracks" aria-label="核心专题"></section>
+<section id="trialLab" aria-labelledby="labTitle">
+<div class="labIntro"><small data-pilot-label>体验练习　 /　约 3 分钟</small><h2 id="labTitle">选一个问题，动手试试</h2><p>选一项就够了。先观察，再改一个参数，最后用一个小问题检验自己。</p><a href="library.html#lab-light">试试高光实验 ↗</a></div>
+<div class="labRoutes">
+<a href="library.html?trial=1#lab-pan" data-mission="pan"><i class="flowIcon" aria-hidden="true"></i><span>水纹为什么往反方向走？<small>材质　/　改变采样方向</small></span><b>→</b></a>
+<a href="library.html?trial=1#lab-duration" data-mission="duration"><i class="frameIcon" aria-hidden="true"></i><span>一团火花能看见多久？<small>特效　/　把帧号换成秒</small></span><b>→</b></a>
+<a href="library.html?trial=1#lab-lerp" data-mission="lerp"><i class="lineIcon" aria-hidden="true"></i><span>走到四分之一，停在哪里？<small>动画　/　拖动进度看位置</small></span><b>→</b></a>
+</div>
+</section>
+<section class="block sample77"><div><b>77 实战实验室　 /　01　·　免费预览</b>
+<h2>Niagara 火花，能原样再播一次吗？</h2>
+<p>我把第 60 步的 32 个粒子位置记了下来。先用相同条件再跑一轮，然后只改种子偏移。两次对照，差了多少？</p>
+<a class="primary" href="niagara.html">进入 Niagara 实验室 →</a></div>
+<a href="niagara.html" aria-label="查看 TA12 粒子位置对照"><canvas width="920" height="600"></canvas><small>UE 5.8.4 实测　/　青圈为基准，橙点为改变种子后的落点</small></a></section>
+<section class="block" id="projects">
+<b>我的工程笔记　 /　UE · 林间浅湖</b>
+<h2>固定机位，看看我改了哪里</h2>
+<div class="casePair"><figure class="pair77"><h3>瀑口改造 · 水帘为什么像一堵墙？</h3>
+ <img width="1280" height="720" loading="lazy" src="library/learn/media/waterfall-crest-before.webp" alt="改造前，瀑口接近一条直线，挡水石突在水帘中间。先看岩石轮廓，别追着泡沫看。">
+ <img width="1280" height="720" loading="lazy" hidden src="library/learn/media/waterfall-crest-after.webp" alt="改造后，左侧岩石嵌入岩肩，错落的岩阶把主水束分开。相机不动，分流的位置更好判断。">
+ <div class="switch77"><button aria-pressed="true">改造前</button><button aria-pressed="false">岩阶分流后</button></div>
+ <figcaption aria-live="polite">改造前，瀑口接近一条直线，挡水石突在水帘中间。先看岩石轮廓，别追着泡沫看。</figcaption></figure><figure class="pair77"><h3>昼夜光照 · 入夜后还能分清水面和岩壁吗？</h3>
+ <img width="1280" height="720" loading="lazy" src="library/learn/media/tod-noon.webp" alt="正午，沿亮面找到水岸和岩壁的分界。记住阴影朝向，再切到午夜。">
+ <img width="1280" height="720" loading="lazy" hidden src="library/learn/media/tod-midnight.webp" alt="午夜，我先检查水面和岩壁能否分开，再看水面亮度。昼夜系统同时改变了光照和曝光。">
+ <div class="switch77"><button aria-pressed="true">正午 12:30</button><button aria-pressed="false">午夜</button></div>
+ <figcaption aria-live="polite">正午，沿亮面找到水岸和岩壁的分界。记住阴影朝向，再切到午夜。</figcaption></figure></div>
+<div class="row"><h2>更多项目与教程</h2></div>
+<div class="grid"></div>
+</section>
+<section class="block" id="library">
+<div class="row"><h2>从一个问题开始</h2><a href="library.html">全部资料 ↗</a></div>
+<div id="results">
+<a class="entry" href="library.html#first-light">角色看起来像塑料，怎么分开查灯光和材质？<small>角色光照入门</small></a>
+<a class="entry" href="library.html#first-frame">打开一个特效，到底多花几毫秒？<small>性能与帧耗时</small></a>
+<a class="entry" href="library.html#first-water">水纹流反了，应该先改哪一项？<small>从 UV 到水面</small></a>
+</div>
+</section>
+</div>
+<section class="block" id="tools" hidden>
+<div class="row"><h2>生产力及工具</h2><a class="direct-download" href="/portal/#download">下载群智工坊 ↗</a></div>
+<div class="grid">
+<a href="/portal/"><strong>群智工坊 ↗</strong><small>进入 NexusCrew 官网，查看协作演示、下载客户端或进入中枢。</small></a>
+<a href="library.html?type=工具"><strong>实战工具 ↗</strong><small>对比调整参数前后的画面，检查每帧耗时，定位性能瓶颈。</small></a>
+<a href="library.html?type=Skill"><strong>AI 技能 ↗</strong><small>把排查步骤写成 AI 能执行的任务，下次遇到同类问题就能复用。</small></a>
+</div>
+</section>
+<section id="game" class="block" hidden>
+<div class="spread77"><div class="gameCover77"><div class="art game"></div><small>概念示意</small></div>
+<div><b>独立制作　/　开发中</b><h2>冒牌炼金术士</h2>
+<p>我想让玩家每次开局都遇见一张不同的地图。地块和物件的位置交给程序，数量和密度的范围由我来定。</p>
+<p>如果两件物品叠在一起，我会先把这次开局的随机种子记下来。用同一张地图重现问题，修好后再换几张试试。</p>
+<button data-open="2" class="primary">查看关卡生成笔记 ↗</button></div></div>
+</section><a class="back77" href="#home">← 返回首页</a>
+</main>
+<footer><span>77 STUDIO</span><a href="privacy.html">隐私与使用说明</a><button data-open="4">关于 77</button></footer>
+<dialog id="project" aria-labelledby="title"><button id="close" aria-label="关闭">×</button><div id="cover"></div><article><h2 id="title"></h2><div id="body"></div></article></dialog>
+<script src="library-data.js"></script><script src="site.js"></script><script src="case.js"></script><script src="home.js"></script><script src="tracks.js"></script><script src="lookup.js"></script>
+</body></html>

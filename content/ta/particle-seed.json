@@ -1,0 +1,44 @@
+{
+  "id": "particle-seed",
+  "kind": "文章",
+  "title": "粒子随机序列",
+  "summary": "要让雨点或烟花既有变化又方便复查，可以从粒子随机序列开始。每次路径相同不一定是设置出错。Unity 粒子系统（Particle System）开启自动随机种子时，每次播放可能换种子。关闭后使用指定的 randomSeed。先固定随机序列，再比较位置和喷射方向。",
+  "platform": "Unity",
+  "related": [
+    "lab-duration",
+    "code-duration",
+    "skill-motion",
+    "camera",
+    "pose"
+  ],
+  "topic": "动画与粒子",
+  "question": "Unity 的烟花怎样每次按同一路线播放？",
+  "body": [
+    [
+      "准备",
+      "从空场景开始时，选 GameObject → Effects → Particle System，创建一个内置粒子系统。选中对象，在 Inspector（检视面板）里预览，确认它能发射粒子。在粒子系统副本关闭自动随机种子（Auto Random Seed），给两个测试轮次相同的种子。"
+    ],
+    [
+      "操作",
+      "每次先停播并清空旧粒子，从相同位置按相同步长模拟。在出生帧和后面固定的一帧暂停并叠图，标出同一粒子的两个位置，看它朝哪里飞。再只换种子重放。"
+    ],
+    [
+      "怎样算成功",
+      "固定种子时，出生点和后续轨迹应接近重合。已启用随机位置或随机方向时，换种子后相应的分布应有变化。想恢复每次随机的烟花，重新打开 Auto Random Seed，再从头播放几次。先给发射方向留出随机范围，固定方向的效果换种子也可能看不出区别。"
+    ],
+    [
+      "没成功先查什么",
+      "核对发射器移动、子系统种子和外部输入。种子不能锁住这些因素。"
+    ]
+  ],
+  "term": "useAutoRandomSeed",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ParticleSystem-useAutoRandomSeed.html",
+  "reference": null,
+  "supplements": [
+    [
+      "创建和预览粒子系统",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysUsage.html"
+    ]
+  ],
+  "test": ""
+}

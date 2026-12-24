@@ -1,0 +1,43 @@
+{
+  "id": "navigation",
+  "kind": "文章",
+  "title": "有路径时让角色沿路线移动",
+  "summary": "NavigationAgent2D 或 NavigationAgent3D 只提供路径信息。找到路后还要让角色自己移动。先确认路径有效，再检查速度有没有真正用在角色上。",
+  "platform": "Godot",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-physics",
+    "godot-tile",
+    "mask",
+    "godot-profiler"
+  ],
+  "topic": "碰撞与寻路",
+  "question": "有了导航路径，为什么角色站着不动？",
+  "body": [
+    [
+      "准备",
+      "在副本只保留一块连通的可走区域、一名角色和区域内的终点。先等导航地图完成同步再设置目标。 在新建的 2D 测试区域可记录 NavigationServer2D.map_get_iteration_id 的值。0 代表尚未同步，改了地图要等编号更新。"
+    ],
+    [
+      "操作",
+      "将 target_position 设为终点的全局位置。每个物理帧先检查 is_navigation_finished()，未结束时调用一次 get_next_path_position()。以 CharacterBody2D 为例，将指向下一点的单位方向乘以速度写入 velocity，再调用 move_and_slide()。"
+    ],
+    [
+      "怎样算成功",
+      "角色位置逐帧靠近目标，进入到达范围后停止移动。直线路径上返回点可能一直是终点。不能只看路径点有没有变化，要看角色与目标间的距离。"
+    ],
+    [
+      "没成功先查什么",
+      "取到当前位置时，先看 get_current_navigation_path() 是否为空。在后续物理帧观察路径点和当前位置，不要写死等几帧。始终没有路径就检查地图是否同步、起终点和导航层。路径正确却不走，查速度和阻挡。到达时抖动，查是否每帧重设目标。 要区分引擎渲染延迟和实际没走，连续记录物理帧里的角色位置，再和画面对照。如果路径和速度有效但位置始终不变，先查移动与碰撞。位置持续更新而画面滞后，再单独检查显示和渲染。"
+    ]
+  ],
+  "term": "get_next_path_position",
+  "url": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_using_navigationagents.html",
+  "reference": [
+    "导航地图的同步编号",
+    "https://docs.godotengine.org/en/stable/classes/class_navigationserver2d.html"
+  ],
+  "supplements": [],
+  "test": "Godot 4.7.2 物理测试。相同场景启动 12 次，地图同步后连续查询 2 至 17 次才拿到前方路径点。取点时角色仍在 X = 32，逐帧应用速度后停在 X = 329，进入目标 332 附近的 4 像素范围。以上次数来自无窗口测试，不能用来设定等待时长。"
+}

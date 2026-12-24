@@ -1,0 +1,40 @@
+{
+  "id": "fresnel",
+  "kind": "文章",
+  "title": "用视角做材质边缘光",
+  "summary": "Fresnel 用法线和看向相机的方向控制遮罩。它能让掠射角更亮，无法在物体轮廓外生成真正的描边几何。 调整视角时，正面看应弱，斜着看时亮带更明显。",
+  "platform": "UE",
+  "related": [
+    "lab-light",
+    "code-light",
+    "skill-lookdev",
+    "roughness",
+    "panner",
+    "ue-normal"
+  ],
+  "topic": "光照与材质",
+  "question": "如何让材质只在边缘发光？",
+  "body": [
+    [
+      "准备",
+      "在一个球体的测试材质上先断开法线贴图，用黑色背景，固定曝光。让 Fresnel 输出临时接到自发光，先看灰度分布。"
+    ],
+    [
+      "操作",
+      "把 Base Reflect Fraction 设为零作对照，只提高 Exponent（指数），观察边缘白色区域宽度。再将输出乘颜色与强度，接回自发光。"
+    ],
+    [
+      "怎样算成功",
+      "正面接近黑色、掠射处明亮，指数增大后亮带变窄。转动相机，亮带随轮廓移动。"
+    ],
+    [
+      "没成功先查什么",
+      "排查已有材质的亮边时，在副本里先将这一路强度改为零，保留原来的基础色和其他输入。亮边消失、恢复强度又出现，才说明它有影响。整球发白先查正面反射值，接入自定义法线前核对世界空间方向。需要屏幕等宽描边时换方法。"
+    ]
+  ],
+  "term": "Fresnel",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": "UE 5.8.4 空工程。Fresnel 与颜色输入接入乘法节点，再接自发光。指数 1、5、10 和正面反射值 0、0.1 均写入并读回，最后恢复初值。仅验证节点及参数，未测量画面亮度。"
+}

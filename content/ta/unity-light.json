@@ -1,0 +1,41 @@
+{
+  "id": "unity-light",
+  "kind": "文章",
+  "title": "找出没有被二维灯光照亮的图层",
+  "summary": "如果你在用 URP 的 2D 渲染器，先区分这盏灯是否选中了目标排序层，以及光线是否被投影物体遮住。排序层和物理碰撞层是两套设置。",
+  "platform": "Unity",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-lookdev",
+    "roughness"
+  ],
+  "topic": "光照与材质",
+  "question": "Unity 的瓦片不亮，如何分辨排序层和投影？",
+  "body": [
+    [
+      "准备",
+      "复制场景，只保留一盏启用的局部 Light 2D。把已知能被照亮的精灵放在异常对象旁，记录两者的排序层和明暗。"
+    ],
+    [
+      "操作",
+      "找目标的 Sorting Layer（排序层）。精灵看 Sprite Renderer，瓦片看 Tilemap Renderer。只在灯的 Target Sorting Layers 加入或取消目标层，再切换灯光。保留目标层，若仍不亮，临时给目标换用 Sprite-Lit-Default 受光材质再试，完成后还原。只剩局部暗块时逐个暂时停用附近的 Shadow Caster 2D 做对照。"
+    ],
+    [
+      "怎样算成功",
+      "整层随勾选变化，先查目标层。只换受光材质后恢复，查原材质。只在关闭某个投影组件时局部暗块消失，再启用时复现，才支持该物体造成遮挡。"
+    ],
+    [
+      "没成功先查什么",
+      "精灵和地砖都不亮就先查是否启用了 2D 渲染器、材质是否受光和灯光范围。若不是 URP 2D，请说明当前管线。"
+    ]
+  ],
+  "term": "Target Sorting Layers",
+  "url": "https://docs.unity3d.com/cn/6000.0/Manual/urp/2DLightProperties.html",
+  "reference": [
+    "为精灵或瓦片换用二维受光材质",
+    "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/PrepShader.html"
+  ],
+  "supplements": [],
+  "test": ""
+}

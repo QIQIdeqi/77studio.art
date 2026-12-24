@@ -1,0 +1,14 @@
+{
+  "id": "code-sheet",
+  "kind": "源码",
+  "title": "生成实验记录文本",
+  "summary": "这是网页练习使用的 JavaScript 函数，计算部分不依赖第三方框架或库。记录初始状态、一次改动和恢复后的观察。内容只留在当前页面。可用这三项生成可复制的实验记录文本。",
+  "platform": "通用",
+  "related": [
+    "lab-sheet",
+    "portfolio"
+  ],
+  "topic": "JavaScript",
+  "snippet": "sheet",
+  "usage": "experimentRecord 接收三段文字，经过空白检查后用换行符拼接三行。把第二个输入改为空字符串，应提示先补全记录。"
+}

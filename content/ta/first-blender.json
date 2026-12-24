@@ -1,0 +1,14 @@
+{
+  "id": "first-blender",
+  "kind": "课程",
+  "title": "把模型和模拟留在可复现的状态",
+  "summary": "先检查接缝，接着分别测试父子变换、约束烘焙和布料缓存。另存一份练习文件。逐次记录顶点数、物体位置和布料接触帧，关掉再打开，核对三项是否保持一致。",
+  "platform": "Blender",
+  "related": [
+    "weld",
+    "parent",
+    "bake",
+    "cloth"
+  ],
+  "topic": "入门路径"
+}

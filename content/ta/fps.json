@@ -1,0 +1,40 @@
+{
+  "id": "fps",
+  "kind": "文章",
+  "title": "画面卡顿时先查哪一帧",
+  "summary": "先看每帧花的毫秒数，区分一直慢和偶尔卡一下。目标 60 帧时，每帧约有 16.7 毫秒，目标 30 帧时约有 33.3 毫秒。",
+  "platform": "通用",
+  "related": [
+    "lab-budget",
+    "code-budget",
+    "skill-measure",
+    "ue-frame",
+    "unity-profiler",
+    "godot-profiler"
+  ],
+  "topic": "性能与显存",
+  "question": "游戏画面一卡一卡的，先查什么？",
+  "body": [
+    [
+      "准备",
+      "固定设备、分辨率、画质和镜头路线。先预热一次，在引擎的性能分析器里选帧时间曲线，标出卡顿时刻和相邻的正常帧。"
+    ],
+    [
+      "操作",
+      "把 CPU（处理游戏逻辑）和 GPU（绘制画面）的耗时分开记录。保持其他条件不变，只降低渲染分辨率，重复同一路线。恢复分辨率再跑一次。"
+    ],
+    [
+      "怎样算成功",
+      "GPU 和整帧一起变快，优先查像素着色和透明叠加。整帧慢且 CPU 高，就展开耗时突出的线程，看脚本、物理或资源加载。只在第一次卡要单独检查加载和编译。 例如用一段假设数据练习，放烟雾时整帧 23 毫秒，关掉降到 16，重开又回到 23。再只缩小烟雾覆盖面积复测。如果 GPU 和整帧耗时一起下降，先试减少重叠层数。"
+    ],
+    [
+      "没成功先查什么",
+      "如果结果贴着帧率上限，先记录限帧和垂直同步。分辨率降低仍不变不能单独证明 CPU 是瓶颈。补充软件和设备可进一步定位。"
+    ]
+  ],
+  "term": "milliseconds",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/performance-and-profiling-overview?application_version=4.27",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}

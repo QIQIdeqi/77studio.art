@@ -1,0 +1,40 @@
+{
+  "id": "channels",
+  "kind": "文章",
+  "title": "视口分通道诊断",
+  "summary": "无光照视图（Unlit）适合先看基础色，也就是物体本来的底色。纯光照视图（Lighting Only）用统一材质观察照明。先区分底色偏暗还是没有打到光。",
+  "platform": "UE",
+  "related": [
+    "lab-sheet",
+    "code-sheet",
+    "skill-lookdev",
+    "portrait",
+    "exposure",
+    "ue-normal"
+  ],
+  "topic": "光照与材质",
+  "question": "UE 画面发黑，怎么分开查贴图和灯光？",
+  "body": [
+    [
+      "准备",
+      "固定相机和曝光，在正常视图截一张图，圈出发黑的表面或接缝和旁边的正常区域。"
+    ],
+    [
+      "操作",
+      "在视口的 Lit（光照）菜单先切到 Unlit 看底色，再切到 Lighting Only 看光照。对着同一处比较，最后切回 Lit。"
+    ],
+    [
+      "怎样算成功",
+      "如果偏暗只在基础色中保留，先查贴图和 UV。如果底色正常，只有纯光照视图里明显发黑，先查灯光、阴影与法线。"
+    ],
+    [
+      "没成功先查什么",
+      "Unlit 和 Lighting Only 都不能单独定因，尤其遇到发光、透明材质、头发或后处理时。用灰色不透明材质副本和基础色缓冲对照，记录差异。"
+    ]
+  ],
+  "term": "Unlit",
+  "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/viewport-modes-in-unreal-engine",
+  "reference": null,
+  "supplements": [],
+  "test": ""
+}
