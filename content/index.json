@@ -85,5 +85,6 @@
   "ta/skill-layout",
   "ta/skill-audio",
   "ta/skill-physics",
-  "ta/skill-debug"
+  "ta/skill-debug",
+  "tools/diejing-ui-pipeline"
 ]
